@@ -4,31 +4,31 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { 
-  Sparkles, 
-  Play, 
-  Compass, 
-  MessageCircle, 
-  HelpCircle, 
-  Phone, 
-  ArrowUpRight, 
-  Copy, 
-  Menu, 
-  X, 
-  ArrowRight, 
-  Mail, 
-  Image as ImageIcon, 
-  Bot, 
-  Share2, 
-  Search, 
-  Check, 
-  Info, 
-  Layers, 
-  Video, 
+import {
+  Sparkles,
+  Play,
+  Compass,
+  MessageCircle,
+  HelpCircle,
+  Phone,
+  ArrowUpRight,
+  Copy,
+  Menu,
+  X,
+  ArrowRight,
+  Mail,
+  Image as ImageIcon,
+  Bot,
+  Share2,
+  Search,
+  Check,
+  Info,
+  Layers,
+  Video,
   ExternalLink,
   Sliders,
   Sparkle,
-  Code
+  Code,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { StyleGuide, ToolItem } from "./types";
@@ -38,12 +38,16 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedStyle, setSelectedStyle] = useState<StyleGuide | null>(null);
-  const [imageMode, setImageMode] = useState<"aesthetic" | "placeholder">("aesthetic");
+  const [imageMode, setImageMode] = useState<"aesthetic" | "placeholder">(
+    "aesthetic",
+  );
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-  
+
   // Custom interactive wizard state
-  const [activeWizardStyle, setActiveWizardStyle] = useState<StyleGuide>(STYLE_GUIDES[0]);
+  const [activeWizardStyle, setActiveWizardStyle] = useState<StyleGuide>(
+    STYLE_GUIDES[0],
+  );
   const [scrolled, setScrolled] = useState<boolean>(false);
 
   // Form support simulation state
@@ -71,14 +75,24 @@ export default function App() {
     }, 2000);
   };
 
-  const categories = ["All", "Claymation", "3D/CGI", "Anime", "2D/Cartoon", "Stylized"];
+  const categories = [
+    "All",
+    "Claymation",
+    "3D/CGI",
+    "Anime",
+    "2D/Cartoon",
+    "Stylized",
+  ];
 
   const filteredStyles = STYLE_GUIDES.filter((item) => {
-    const matchCat = activeCategory === "All" || item.category === activeCategory;
-    const matchSearch = 
+    const matchCat =
+      activeCategory === "All" || item.category === activeCategory;
+    const matchSearch =
       item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.desc.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+      item.tags.some((t) =>
+        t.toLowerCase().includes(searchQuery.toLowerCase()),
+      );
     return matchCat && matchSearch;
   });
 
@@ -103,7 +117,7 @@ export default function App() {
     e.preventDefault();
     if (!ticketDetail) return;
     const waText = `Halo Admin AI Animation Studio,\n\nSaya butuh bantuan mengenai: ${ticketSubject || "General"}\n\nDetail:\n${ticketDetail}`;
-    const uri = `https://wa.me/6281234567890?text=${encodeURIComponent(waText)}`;
+    const uri = `https://wa.me/6287732480033?text=${encodeURIComponent(waText)}`;
     window.open(uri, "_blank");
     setTicketSubmitted(true);
     setTimeout(() => {
@@ -115,7 +129,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen font-sans antialiased text-gray-200 selection:bg-brand-violet/30 overflow-x-hidden">
-      
       {/* Background Cyber Glow Layer and Glass Blobs */}
       <div className="absolute top-[5%] left-[10%] w-[350px] h-[350px] bg-brand-cyan/15 rounded-full blur-[120px] pointer-events-none z-0" />
       <div className="absolute top-[20%] right-[10%] w-[400px] h-[400px] bg-brand-violet/15 rounded-full blur-[140px] pointer-events-none z-0" />
@@ -123,11 +136,11 @@ export default function App() {
       <div className="absolute bottom-[10%] right-[15%] w-[350px] h-[350px] bg-brand-violet/10 rounded-full blur-[100px] pointer-events-none z-0" />
 
       {/* STICKY NAVBAR */}
-      <nav 
+      <nav
         id="navbar"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled 
-            ? "bg-black/40 backdrop-blur-xl border-b border-white/10 py-3.5 shadow-2xl shadow-black/50" 
+          scrolled
+            ? "bg-black/40 backdrop-blur-xl border-b border-white/10 py-3.5 shadow-2xl shadow-black/50"
             : "bg-transparent py-5 border-b border-white/5"
         }`}
       >
@@ -140,7 +153,10 @@ export default function App() {
                 <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-tr from-brand-cyan to-brand-violet opacity-30 blur-sm group-hover:opacity-60 transition-all duration-300 -z-10" />
               </div>
               <span className="font-display font-medium text-lg md:text-xl tracking-tight text-white group-hover:text-slate-300 transition-all">
-                AI Animation <span className="text-brand-cyan tracking-wide font-extrabold">Studio Hub</span>
+                Rullz AI{" "}
+                <span className="text-brand-cyan tracking-wide font-extrabold">
+                  Studio Hub
+                </span>
               </span>
             </a>
 
@@ -179,12 +195,16 @@ export default function App() {
 
             {/* Mobile Mobile Menu Button */}
             <div className="md:hidden">
-              <button 
+              <button
                 id="menu-toggle-btn"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition backdrop-blur-md"
               >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {mobileMenuOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
               </button>
             </div>
           </div>
@@ -193,7 +213,7 @@ export default function App() {
         {/* Mobile Navigation Panel */}
         <AnimatePresence>
           {mobileMenuOpen && (
-            <motion.div 
+            <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -236,8 +256,8 @@ export default function App() {
       </nav>
 
       {/* HERO SECTION */}
-      <section 
-        id="home" 
+      <section
+        id="home"
         className="relative pt-32 pb-24 md:pt-44 md:pb-36 flex flex-col items-center justify-center overflow-hidden"
       >
         {/* Particle Overlay */}
@@ -257,7 +277,7 @@ export default function App() {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs font-semibold text-brand-cyan mb-6 shadow-inner tracking-wide uppercase backdrop-blur-md"
           >
             <Sparkle className="w-3.5 h-3.5 text-brand-cyan animate-spin duration-[6000ms]" />
-            Rulz Ai Labs
+            Rullz Ai Labs
           </motion.div>
 
           {/* Large Title */}
@@ -280,7 +300,9 @@ export default function App() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mt-6 text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed font-light"
           >
-            Semua tools AI animation, style reference, dan chatbot AI studio dalam satu tempat. Percepat proses produksi kreatif Anda dengan efisien.
+            Semua tools AI animation, style reference, dan chatbot AI studio
+            dalam satu tempat. Percepat proses produksi kreatif Anda dengan
+            efisien.
           </motion.p>
 
           {/* CTAs */}
@@ -297,7 +319,7 @@ export default function App() {
               Mulai Sekarang
               <ArrowRight className="w-4 h-4 text-black" />
             </a>
-            
+
             <a
               href="#styles"
               className="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/15 hover:border-white/25 text-sm font-bold text-white rounded-full backdrop-blur-md transition-all flex items-center justify-center gap-2 cursor-pointer"
@@ -316,13 +338,15 @@ export default function App() {
           >
             {/* Top Bar Decoration */}
             <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" />
-            
+
             <div className="flex items-center gap-2 px-3 py-2 bg-black/40 rounded-t-xl border-b border-white/10 text-xs font-mono text-slate-400 justify-between">
               <div className="flex items-center gap-1.5 font-sans">
                 <span className="w-2.5 h-2.5 rounded-full bg-rose-500/60" />
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-500/60" />
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/60" />
-                <span className="ml-2 text-[11px] text-slate-300 font-medium">storyboard_preset_archives.json</span>
+                <span className="ml-2 text-[11px] text-slate-300 font-medium">
+                  storyboard_preset_archives.json
+                </span>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-brand-cyan flex items-center gap-1 font-sans font-medium text-[11px]">
@@ -339,41 +363,59 @@ export default function App() {
                   Spotlight Gaya Terpopuler
                 </div>
                 <p className="text-xs text-slate-300 font-light leading-relaxed">
-                  Pilih salah satu style visual di bawah ini untuk melihat struktur dan susunan prompt siap-pakai. Salin teks prompt dan gunakan langsung di platform AI rujukan Anda.
+                  Pilih salah satu style visual di bawah ini untuk melihat
+                  struktur dan susunan prompt siap-pakai. Salin teks prompt dan
+                  gunakan langsung di platform AI rujukan Anda.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
                   <div className="p-3 bg-white/[0.02] rounded-xl border border-white/10 backdrop-blur-sm">
-                    <div className="text-[10px] font-mono text-brand-cyan">PILIH GAYA VISUAL</div>
+                    <div className="text-[10px] font-mono text-brand-cyan">
+                      PILIH GAYA VISUAL
+                    </div>
                     <select
                       value={activeWizardStyle.id}
                       onChange={(e) => {
-                        const target = STYLE_GUIDES.find(s => s.id === e.target.value);
+                        const target = STYLE_GUIDES.find(
+                          (s) => s.id === e.target.value,
+                        );
                         if (target) setActiveWizardStyle(target);
                       }}
                       className="bg-transparent border-none text-xs text-white p-0 mt-1.5 focus:outline-none focus:ring-0 max-w-full font-semibold cursor-pointer w-full"
                     >
-                      {STYLE_GUIDES.map(s => (
-                        <option key={s.id} value={s.id} className="bg-slate-950 text-white text-xs py-2">{s.name}</option>
+                      {STYLE_GUIDES.map((s) => (
+                        <option
+                          key={s.id}
+                          value={s.id}
+                          className="bg-slate-950 text-white text-xs py-2"
+                        >
+                          {s.name}
+                        </option>
                       ))}
                     </select>
                   </div>
 
                   <div className="p-3 bg-white/[0.02] rounded-xl border border-white/10 backdrop-blur-sm">
-                    <div className="text-[10px] font-mono text-brand-violet">RUMUS ASPEK RASIO</div>
-                    <div className="text-xs font-semibold text-slate-200 mt-1.5">--ar 16:9 (Landscape HD)</div>
+                    <div className="text-[10px] font-mono text-brand-violet">
+                      REKOMENDASI ASPEK RASIO
+                    </div>
+                    <div className="text-xs font-semibold text-slate-200 mt-1.5">
+                      --ar 9:16 / 16:9
+                    </div>
                   </div>
                 </div>
 
                 {/* External destination platforms */}
                 <div className="pt-2">
-                  <div className="text-[10px] font-mono text-slate-400 uppercase mb-2">Tautan Langsung AI Tools:</div>
+                  <div className="text-[10px] font-mono text-slate-400 uppercase mb-2">
+                    Tautan Langsung AI Tools:
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     {[
                       { name: "Unsplash Gallery", url: "https://unsplash.com" },
                       { name: "Leonardo AI", url: "https://leonardo.ai" },
                       { name: "Midjourney", url: "https://midjourney.com" },
-                      { name: "RunwayML", url: "https://runwayml.com" }
+                      { name: "RunwayML", url: "https://runwayml.com" },
                     ].map((link) => (
                       <a
                         key={link.name}
@@ -382,7 +424,8 @@ export default function App() {
                         rel="noreferrer"
                         className="text-[11px] text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1 font-medium"
                       >
-                        {link.name} <ArrowUpRight className="w-3 h-3 text-slate-405" />
+                        {link.name}{" "}
+                        <ArrowUpRight className="w-3 h-3 text-slate-405" />
                       </a>
                     ))}
                   </div>
@@ -395,15 +438,22 @@ export default function App() {
                   <div>
                     <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-2">
                       <span className="text-[11px] font-mono text-slate-400 uppercase flex items-center gap-1">
-                        <Code className="w-3 h-3 text-brand-violet" /> Contoh Hasil Prompt
+                        <Code className="w-3 h-3 text-brand-violet" /> Contoh
+                        Hasil Prompt
                       </span>
                       <button
-                        onClick={() => triggerCopyToClipboard(activeWizardStyle.prompt, "quick-prompt")}
+                        onClick={() =>
+                          triggerCopyToClipboard(
+                            activeWizardStyle.prompt,
+                            "quick-prompt",
+                          )
+                        }
                         className="text-[10px] font-mono text-brand-cyan flex items-center gap-1 bg-brand-cyan/10 hover:bg-brand-cyan/20 px-2.5 py-1 rounded-full transition"
                       >
                         {copiedId === "quick-prompt" ? (
                           <>
-                            <Check className="w-3 h-3 text-emerald-400" /> Tersalin!
+                            <Check className="w-3 h-3 text-emerald-400" />{" "}
+                            Tersalin!
                           </>
                         ) : (
                           <>
@@ -420,7 +470,9 @@ export default function App() {
                   <div className="border-t border-white/10 pt-3 mt-3">
                     <div className="flex items-center gap-1.5 text-xs">
                       <div className="w-1.5 h-1.5 rounded-full bg-brand-violet animate-pulse" />
-                      <span className="text-slate-400 font-light">Kategori: <strong>{activeWizardStyle.category}</strong></span>
+                      <span className="text-slate-400 font-light">
+                        Kategori: <strong>{activeWizardStyle.category}</strong>
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -431,22 +483,22 @@ export default function App() {
       </section>
 
       {/* FITUR 1 - AI TOOLS & CHATBOT STUDIO */}
-      <section 
-        id="aitools" 
+      <section
+        id="aitools"
         className="py-24 relative z-10 border-t border-white/10 bg-black/20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
           {/* Header Section */}
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-xs font-mono font-bold tracking-widest text-brand-cyan uppercase bg-white/5 border border-white/10 px-4 py-1.5 rounded-full inline-block backdrop-blur-md">
-              AI Tools & Chatbot Studio
+              AI Tools Studio Rekomendasi
             </h2>
             <h3 className="text-3xl sm:text-4xl font-display font-extrabold text-white mt-4 tracking-tight">
               Akses Cepat Menuju Workspace Animasi AI
             </h3>
             <p className="text-slate-300 text-sm sm:text-base mt-3 font-light leading-relaxed">
-              Kompilasi tools gratis, premium, dan asisten kustom robot AI terdepan untuk mendukung produktivitas studio visual Anda di satu tempat yang terpusat.
+              Kompilasi tools gratis, premium, dan asisten custom AI untuk
+              mendukung produktivitas studio Konten Anda di satu tempat.
             </p>
           </div>
 
@@ -467,8 +519,10 @@ export default function App() {
                     <div className="w-11 h-11 rounded-xl bg-black/40 border border-white/10 flex items-center justify-center group-hover:border-white/35 transition-colors">
                       {renderIcon(tool.iconType)}
                     </div>
-                    
-                    <span className={`text-[10px] uppercase tracking-wider font-bold py-1 px-3.5 rounded-full border ${tool.badgeColor}`}>
+
+                    <span
+                      className={`text-[10px] uppercase tracking-wider font-bold py-1 px-3.5 rounded-full border ${tool.badgeColor}`}
+                    >
                       {tool.status}
                     </span>
                   </div>
@@ -485,9 +539,10 @@ export default function App() {
                 {/* Open link action buttons */}
                 <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
                   <span className="text-[10px] font-mono tracking-wider text-slate-400 uppercase">
-                    Status: <span className="text-emerald-400 font-bold">Ready</span>
+                    Status:{" "}
+                    <span className="text-emerald-400 font-bold">Ready</span>
                   </span>
-                  
+
                   <a
                     href={tool.url}
                     target="_blank"
@@ -501,17 +556,15 @@ export default function App() {
               </motion.div>
             ))}
           </div>
-
         </div>
       </section>
 
       {/* FITUR 2 - AI ANIMATION STYLE GUIDE */}
-      <section 
-        id="styles" 
+      <section
+        id="styles"
         className="py-24 relative z-10 border-t border-white/10 bg-transparent"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
           {/* Header */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
             <div className="max-w-xl">
@@ -522,7 +575,9 @@ export default function App() {
                 Contoh Berbagai Style Animasi Populer
               </h3>
               <p className="text-slate-300 text-sm mt-3 font-light leading-relaxed">
-                Jelajahi dan pilih gaya animasi terbaik yang cocok dengan storyboard Anda. Gunakan prompt instan kami untuk integrasi model difusi cepat.
+                Jelajahi dan pilih gaya animasi terbaik yang cocok dengan
+                storyboard Anda. Gunakan prompt instan kami untuk integrasi
+                model difusi cepat.
               </p>
             </div>
 
@@ -532,8 +587,8 @@ export default function App() {
                 <button
                   onClick={() => setImageMode("aesthetic")}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
-                    imageMode === "aesthetic" 
-                      ? "bg-white text-black shadow" 
+                    imageMode === "aesthetic"
+                      ? "bg-white text-black shadow"
                       : "text-slate-300 hover:text-white"
                   }`}
                 >
@@ -542,8 +597,8 @@ export default function App() {
                 <button
                   onClick={() => setImageMode("placeholder")}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
-                    imageMode === "placeholder" 
-                      ? "bg-white text-black shadow" 
+                    imageMode === "placeholder"
+                      ? "bg-white text-black shadow"
                       : "text-slate-300 hover:text-white"
                   }`}
                   title="Gunakan placeholder berlogo placehold.co seperti instruksi struktural"
@@ -585,7 +640,7 @@ export default function App() {
           </div>
 
           {/* Style Guides Modern Grid */}
-          <motion.div 
+          <motion.div
             layout
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
           >
@@ -603,11 +658,14 @@ export default function App() {
                   <div>
                     {/* Thumbnail wrapper */}
                     <div className="aspect-[3/2] w-full overflow-hidden relative bg-black/40">
-                      
                       {/* Image zoom on hover */}
                       <img
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        src={imageMode === "aesthetic" ? style.imageUrl : style.placeholderUrl}
+                        src={
+                          imageMode === "aesthetic"
+                            ? style.imageUrl
+                            : style.placeholderUrl
+                        }
                         alt={style.name}
                         referrerPolicy="no-referrer"
                         loading="lazy"
@@ -653,7 +711,10 @@ export default function App() {
 
                       <div className="flex flex-wrap gap-1 mt-4">
                         {style.tags.map((tag) => (
-                          <span key={tag} className="text-[9px] text-slate-450 bg-white/5 px-2 py-0.5 rounded font-mono border border-white/5">
+                          <span
+                            key={tag}
+                            className="text-[9px] text-slate-450 bg-white/5 px-2 py-0.5 rounded font-mono border border-white/5"
+                          >
                             #{tag}
                           </span>
                         ))}
@@ -675,16 +736,19 @@ export default function App() {
                     </button>
 
                     <button
-                      onClick={() => triggerCopyToClipboard(style.prompt, style.id)}
+                      onClick={() =>
+                        triggerCopyToClipboard(style.prompt, style.id)
+                      }
                       className="text-[11px] font-mono text-white hover:text-brand-cyan font-semibold flex items-center gap-1 bg-white/5 hover:bg-white/10 border border-white/10 px-2.5 py-1 rounded-full transition-all"
                     >
                       {copiedId === style.id ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" /> Tersalin!
+                          <Check className="w-3.5 h-3.5 text-emerald-400" />{" "}
+                          Tersalin!
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3.5 h-3.5" /> Prompt MJ
+                          <Copy className="w-3.5 h-3.5" /> CopyPrompt
                         </>
                       )}
                     </button>
@@ -692,12 +756,17 @@ export default function App() {
                 </motion.div>
               ))}
             </AnimatePresence>
-            
+
             {filteredStyles.length === 0 && (
               <div className="col-span-full py-12 text-center bg-white/5 border border-white/10 rounded-2xl">
-                <p className="text-slate-400 text-sm">Gaya animasi pencarian "{searchQuery}" tidak ditemukan.</p>
-                <button 
-                  onClick={() => { setSearchQuery(""); setActiveCategory("All"); }}
+                <p className="text-slate-400 text-sm">
+                  Gaya animasi pencarian "{searchQuery}" tidak ditemukan.
+                </p>
+                <button
+                  onClick={() => {
+                    setSearchQuery("");
+                    setActiveCategory("All");
+                  }}
                   className="mt-3 text-xs text-brand-cyan hover:underline"
                 >
                   Reset Pencarian
@@ -705,19 +774,16 @@ export default function App() {
               </div>
             )}
           </motion.div>
-
         </div>
       </section>
 
       {/* DETAILED INTERACTIVE PROMPT LAB & STORIES SECTION */}
-      <section 
-        id="prompt-lab" 
+      <section
+        id="prompt-lab"
         className="py-24 relative z-10 border-t border-white/10 bg-black/10"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
             {/* Guide Info Panel */}
             <div className="lg:col-span-5 space-y-6">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-pink bg-white/5 border border-white/10 px-3 py-1 rounded-md backdrop-blur-md">
@@ -727,99 +793,145 @@ export default function App() {
                 Arsip Rumus Prompt & Tautan Akses AI
               </h3>
               <p className="text-slate-300 text-sm sm:text-base font-light leading-relaxed">
-                Di bawah ini adalah kompilasi rumus prompt visual terbaik yang telah diuji stabilitasnya oleh komunitas kreator kami. Pilih kategori gaya visual, salin rumusnya secara instan, lalu buka platform generator AI rujukan Anda untuk memulai generasi gambar atau video berkualitas teater.
+                Di bawah ini adalah kompilasi rumus prompt visual terbaik yang
+                telah diuji stabilitasnya oleh kami. Pilih kategori gaya visual,
+                salin rumusnya secara instan, lalu buka platform generator AI
+                rujukan Kami untuk memulai generasi gambar atau video
+                berkualitas teater.
               </p>
 
               {/* Pro tips badge */}
               <div className="p-5 rounded-2xl border border-white/10 bg-gradient-to-tr from-brand-cyan/5 via-brand-violet/5 to-transparent backdrop-blur-md flex items-start gap-3">
                 <Info className="w-5 h-5 text-brand-cyan shrink-0 mt-0.5" />
                 <div className="text-xs text-slate-300 leading-relaxed">
-                  <span className="font-bold text-slate-200">Tips Optimasi Video:</span> Copy Prompt Video ke tools seperti Luma Dream Machine, Runway Gen-3 Alpha atau Pika Labs. Tambahkan parameter resolusi atau <strong>Motion Speed: 7</strong> untuk pergerakan stop-motion yang mulus.
+                  <span className="font-bold text-slate-200">
+                    Tips Optimasi Video:
+                  </span>{" "}
+                  Copy Prompt Video ke tools Leonardo AI. Tambahkan parameter
+                  resolusi atau <strong>Aspect Ratio: 9:16</strong> untuk video
+                  konten di Tiktok Atau Youtube Short.
                 </div>
               </div>
-            </div>
+            </div>{" "}
+          </div>
 
-            {/* Visual Compiled Sandbox */}
-            <div className="lg:col-span-7">
-              <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 sm:p-8 relative overflow-hidden backdrop-blur-2xl shadow-2xl">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-brand-violet/10 blur-xl rounded-full" />
-                <div className="absolute bottom-0 left-0 w-24 h-24 bg-brand-cyan/10 blur-xl rounded-full" />
+          {/* Visual Compiled Sandbox */}
+          <div className="lg:col-span-7">
+            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 sm:p-8 relative overflow-hidden backdrop-blur-2xl shadow-2xl">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-brand-violet/10 blur-xl rounded-full" />
+              <div className="absolute bottom-0 left-0 w-24 h-24 bg-brand-cyan/10 blur-xl rounded-full" />
 
-                <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-4 mb-6 gap-3">
-                  <div className="flex items-center gap-2">
-                    <Sliders className="w-4 h-4 text-brand-cyan" />
-                    <span className="font-display font-medium text-sm text-white">Preset Selector Cabinet</span>
-                  </div>
-
-                  <select
-                    value={activeWizardStyle.id}
-                    onChange={(e) => {
-                      const selected = STYLE_GUIDES.find(g => g.id === e.target.value);
-                      if (selected) setActiveWizardStyle(selected);
-                    }}
-                    className="px-3 py-1 bg-black/40 border border-white/15 rounded-lg text-xs text-slate-200 focus:outline-none font-semibold focus:border-brand-violet cursor-pointer backdrop-blur-md"
-                  >
-                    {STYLE_GUIDES.map(s => (
-                      <option key={s.id} value={s.id} className="bg-slate-950 leading-6">{s.name}</option>
-                    ))}
-                  </select>
+              <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-4 mb-6 gap-3">
+                <div className="flex items-center gap-2">
+                  <Sliders className="w-4 h-4 text-brand-cyan" />
+                  <span className="font-display font-medium text-sm text-white">
+                    Preset Selector Cabinet
+                  </span>
                 </div>
 
-                {/* Outputs Compilation Panels */}
-                <div className="space-y-6">
-                  
-                  {/* Panel 1: Image Diffusion Tool */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-mono text-slate-400 flex items-center gap-1.5 font-semibold">
-                        <ImageIcon className="w-4.5 h-4.5 text-brand-cyan" /> 
-                        1. Text-to-Image Prompt (Midjourney / Leonardo)
-                      </span>
-                      <button
-                        onClick={() => triggerCopyToClipboard(activeWizardStyle.prompt, "sb-img")}
-                        className="text-[11px] font-mono text-brand-cyan hover:underline flex items-center gap-1 bg-brand-cyan/10 px-2.5 py-1 rounded-full"
-                      >
-                        {copiedId === "sb-img" ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                        {copiedId === "sb-img" ? "Tersalin!" : "Copy Prompt"}
-                      </button>
-                    </div>
-                    <div className="p-4 bg-black/20 rounded-xl border border-white/10 text-xs font-mono text-slate-300 leading-relaxed select-all">
-                      {activeWizardStyle.prompt}
-                    </div>
-                  </div>
+                <select
+                  value={activeWizardStyle.id}
+                  onChange={(e) => {
+                    const selected = STYLE_GUIDES.find(
+                      (g) => g.id === e.target.value,
+                    );
+                    if (selected) setActiveWizardStyle(selected);
+                  }}
+                  className="px-3 py-1 bg-black/40 border border-white/15 rounded-lg text-xs text-slate-200 focus:outline-none font-semibold focus:border-brand-violet cursor-pointer backdrop-blur-md"
+                >
+                  {STYLE_GUIDES.map((s) => (
+                    <option
+                      key={s.id}
+                      value={s.id}
+                      className="bg-slate-950 leading-6"
+                    >
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-                  {/* Panel 2: Video Physics Motion Core */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-mono text-slate-400 flex items-center gap-1.5 font-semibold">
-                        <Video className="w-4.5 h-4.5 text-brand-violet" /> 
-                        2. Text-to-Video Animation Prompt (Runway / Luma)
-                      </span>
-                      <button
-                        onClick={() => triggerCopyToClipboard(activeWizardStyle.videoPrompt, "sb-video")}
-                        className="text-[11px] font-mono text-brand-violet hover:underline flex items-center gap-1 bg-brand-violet/10 px-2.5 py-1 rounded-full"
-                      >
-                        {copiedId === "sb-video" ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                        {copiedId === "sb-video" ? "Tersalin!" : "Copy Prompt"}
-                      </button>
-                    </div>
-                    <div className="p-4 bg-black/20 rounded-xl border border-white/10 text-xs font-mono text-slate-300 leading-relaxed select-all">
-                      {activeWizardStyle.videoPrompt}
-                    </div>
+              {/* Outputs Compilation Panels */}
+              <div className="space-y-6">
+                {/* Panel 1: Image Diffusion Tool */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-mono text-slate-400 flex items-center gap-1.5 font-semibold">
+                      <ImageIcon className="w-4.5 h-4.5 text-brand-cyan" />
+                      1. Text-to-Image Prompt (Midjourney / Leonardo)
+                    </span>
+                    <button
+                      onClick={() =>
+                        triggerCopyToClipboard(
+                          activeWizardStyle.prompt,
+                          "sb-img",
+                        )
+                      }
+                      className="text-[11px] font-mono text-brand-cyan hover:underline flex items-center gap-1 bg-brand-cyan/10 px-2.5 py-1 rounded-full"
+                    >
+                      {copiedId === "sb-img" ? (
+                        <Check className="w-3 h-3 text-emerald-400" />
+                      ) : (
+                        <Copy className="w-3 h-3" />
+                      )}
+                      {copiedId === "sb-img" ? "Tersalin!" : "Copy Prompt"}
+                    </button>
                   </div>
+                  <div className="p-4 bg-black/20 rounded-xl border border-white/10 text-xs font-mono text-slate-300 leading-relaxed select-all">
+                    {activeWizardStyle.prompt}
+                  </div>
+                </div>
 
-                  {/* Panel 3: Negative Prompt Block */}
-                  <div className="space-y-2">
+                {/* Panel 2: Video Physics Motion Core */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-mono text-slate-400 flex items-center gap-1.5 font-semibold">
+                      <Video className="w-4.5 h-4.5 text-brand-violet" />
+                      2. Text-to-Video Animation Prompt (Runway / Luma)
+                    </span>
+                    <button
+                      onClick={() =>
+                        triggerCopyToClipboard(
+                          activeWizardStyle.videoPrompt,
+                          "sb-video",
+                        )
+                      }
+                      className="text-[11px] font-mono text-brand-violet hover:underline flex items-center gap-1 bg-brand-violet/10 px-2.5 py-1 rounded-full"
+                    >
+                      {copiedId === "sb-video" ? (
+                        <Check className="w-3 h-3 text-emerald-400" />
+                      ) : (
+                        <Copy className="w-3 h-3" />
+                      )}
+                      {copiedId === "sb-video" ? "Tersalin!" : "Copy Prompt"}
+                    </button>
+                  </div>
+                  <div className="p-4 bg-black/20 rounded-xl border border-white/10 text-xs font-mono text-slate-300 leading-relaxed select-all">
+                    {activeWizardStyle.videoPrompt}
+                  </div>
+                </div>
+
+                {/* Panel 3: Negative Prompt Block */}
+                {/* <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-mono text-slate-400 flex items-center gap-1.5 font-semibold">
-                        <Layers className="w-4.5 h-4.5 text-brand-pink" /> 
+                        <Layers className="w-4.5 h-4.5 text-brand-pink" />
                         3. Negative Prompt (Untuk menghindari cacat visual)
                       </span>
                       <button
-                        onClick={() => triggerCopyToClipboard(activeWizardStyle.negativePrompt, "sb-neg")}
+                        onClick={() =>
+                          triggerCopyToClipboard(
+                            activeWizardStyle.negativePrompt,
+                            "sb-neg",
+                          )
+                        }
                         className="text-[11px] font-mono text-brand-pink hover:underline flex items-center gap-1 bg-brand-pink/10 px-2.5 py-1 rounded-full"
                       >
-                        {copiedId === "sb-neg" ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                        {copiedId === "sb-neg" ? (
+                          <Check className="w-3 h-3 text-emerald-400" />
+                        ) : (
+                          <Copy className="w-3 h-3" />
+                        )}
                         {copiedId === "sb-neg" ? "Tersalin!" : "Copy"}
                       </button>
                     </div>
@@ -827,26 +939,20 @@ export default function App() {
                       {activeWizardStyle.negativePrompt}
                     </div>
                   </div>
-
-                </div>
-
+                </div> */}
               </div>
             </div>
-
           </div>
-
         </div>
       </section>
 
       {/* FITUR 3 - CONTACT SECTION */}
-      <section 
-        id="contact" 
+      <section
+        id="contact"
         className="py-24 relative z-10 border-t border-white/10 bg-black/10"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          
           <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden text-center backdrop-blur-xl">
-            
             <div className="absolute top-0 inset-x-0 h-[100px] bg-gradient-to-b from-brand-violet/5 to-transparent pointer-events-none" />
 
             <div className="relative z-10">
@@ -858,14 +964,21 @@ export default function App() {
                 Butuh Bantuan?
               </h2>
               <p className="text-slate-300 text-sm sm:text-base mt-3 max-w-xl mx-auto font-light leading-relaxed">
-                Jika mengalami kendala seputar integrasi asisten robot, workflow kustom, atau pendaftaran akun trial, silakan hubungi WhatsApp admin kami secara langsung.
+                Jika mengalami kendala seputar pemakaian prompt, workflow
+                kustom, atau pendaftaran kelas, silakan hubungi WhatsApp admin
+                kami secara langsung.
               </p>
 
               {/* Quick form simulation inside section */}
-              <form onSubmit={handleCreateWhatsAppTicket} className="max-w-md mx-auto mt-8 text-left space-y-4">
+              <form
+                onSubmit={handleCreateWhatsAppTicket}
+                className="max-w-md mx-auto mt-8 text-left space-y-4"
+              >
                 <div className="grid grid-cols-1 gap-4">
                   <div>
-                    <label className="text-[11px] font-mono text-slate-405 uppercase tracking-wide block mb-1">Subjek Pertanyaan</label>
+                    <label className="text-[11px] font-mono text-slate-405 uppercase tracking-wide block mb-1">
+                      Subjek Pertanyaan
+                    </label>
                     <input
                       type="text"
                       className="w-full px-4 py-2.5 bg-black/40 border border-white/10 rounded-xl text-sm text-slate-200 focus:outline-none focus:border-white/30 transition backdrop-blur-md"
@@ -875,7 +988,9 @@ export default function App() {
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-mono text-slate-405 uppercase tracking-wide block mb-1">Pesan detail bantuan *</label>
+                    <label className="text-[11px] font-mono text-slate-405 uppercase tracking-wide block mb-1">
+                      Pesan detail bantuan *
+                    </label>
                     <textarea
                       required
                       rows={3}
@@ -897,13 +1012,13 @@ export default function App() {
                   </button>
 
                   <a
-                    href="https://wa.me/6281234567890"
+                    href="https://wa.me/6287732480033"
                     target="_blank"
                     rel="noreferrer"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 rounded-full transition-all"
                   >
                     <Phone className="w-4 h-4 text-emerald-450" />
-                    +62 812 3456 7890
+                    +62 877 3248 0033
                   </a>
                 </div>
 
@@ -916,21 +1031,18 @@ export default function App() {
 
               {/* Extra Security disclaimer */}
               <p className="text-[11px] text-slate-400 mt-6 max-w-xs mx-auto font-light">
-                Jam Kerja Admin: Setiap hari pukul 09:00 - 21:00 WIB. Pertanyaan Anda akan segera direspons.
+                Jam Kerja Admin: Setiap hari pukul 09:00 - 21:00 WIB. Pertanyaan
+                Anda akan segera direspons.
               </p>
             </div>
-
           </div>
-
         </div>
       </section>
 
       {/* FOOTER */}
       <footer className="relative bg-black/40 border-t border-white/10 py-12 text-slate-400 text-xs index-50 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            
             {/* Left side brand info */}
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-violet to-brand-cyan flex items-center justify-center">
@@ -938,73 +1050,88 @@ export default function App() {
               </div>
               <div className="text-left">
                 <span className="font-display font-extrabold text-sm text-white block">
-                  AI Animation <span className="text-brand-cyan">Studio Hub</span>
+                  AI Generated{" "}
+                  <span className="text-brand-cyan">Animation</span>
                 </span>
-                <span className="text-[10px] text-slate-350 block font-light">Centralized Prompt & Technology Center</span>
+                <span className="text-[10px] text-slate-350 block font-light">
+                  Generated Prompt & Content Maker for AI Animation Creators
+                </span>
               </div>
             </div>
 
             {/* Middle Nav Shortcuts */}
             <div className="flex flex-wrap items-center justify-center gap-6 text-slate-300 font-medium">
-              <a href="#home" className="hover:text-white transition-all">Home</a>
-              <a href="#aitools" className="hover:text-white transition-all">AI Tools</a>
-              <a href="#styles" className="hover:text-white transition-all">Style Guides</a>
-              <a href="#prompt-lab" className="hover:text-white transition-all">Prompt Lab</a>
-              <a href="#contact" className="hover:text-white transition-all">Contact</a>
+              <a href="#home" className="hover:text-white transition-all">
+                Home
+              </a>
+              <a href="#aitools" className="hover:text-white transition-all">
+                AI Tools
+              </a>
+              <a href="#styles" className="hover:text-white transition-all">
+                Style Guides
+              </a>
+              <a href="#prompt-lab" className="hover:text-white transition-all">
+                Prompt Lab
+              </a>
+              <a href="#contact" className="hover:text-white transition-all">
+                Contact
+              </a>
             </div>
 
             {/* Right side social representations */}
             <div className="flex items-center gap-3">
-              <a 
-                href="https://facebook.com" 
-                target="_blank" 
-                rel="noreferrer" 
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noreferrer"
                 className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-all"
                 title="Facebook"
               >
                 <Share2 className="w-4 h-4" />
               </a>
-              <a 
-                href="https://twitter.com" 
-                target="_blank" 
-                rel="noreferrer" 
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noreferrer"
                 className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-all"
                 title="Twitter"
               >
                 <Bot className="w-4 h-4" />
               </a>
-              <a 
-                href="https://github.com" 
-                target="_blank" 
-                rel="noreferrer" 
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noreferrer"
                 className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-all"
                 title="GitHub Repository"
               >
                 <Code className="w-4 h-4" />
               </a>
             </div>
-
           </div>
 
           {/* Copyright Divider line */}
           <div className="mt-8 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-slate-500 font-mono text-[10px] gap-4">
             <div>
-              &copy; {new Date().getFullYear()} AI Animation Studio Hub. All Rights Reserved.
+              &copy; {new Date().getFullYear()} M Basyar. All Rights Reserved.
             </div>
             <div className="flex items-center gap-4">
-              <span className="hover:text-slate-300 transition cursor-pointer">Privacy Policy</span>
+              <span className="hover:text-slate-300 transition cursor-pointer">
+                Privacy Policy
+              </span>
               <span>&bull;</span>
-              <span className="hover:text-slate-300 transition cursor-pointer">Terms of Service</span>
+              <span className="hover:text-slate-300 transition cursor-pointer">
+                Terms of Service
+              </span>
             </div>
           </div>
-
         </div>
       </footer>
 
       {/* FLOATING WHATSAPP BUTTON (Bottom Right) */}
       <a
         id="floating-whatsapp-btn"
-        href="https://wa.me/6281234567890?text=Halo%20Admin%20AI%20Animation%20Studio%20Hub,%20saya%20tertarik%20menggunakan%20berbagai%20layanan%20asisten%20prompt..."
+        href="https://wa.me/6287732480033?text=Halo%20Basyar%20AI%20Animation%20Studio%20Hub,%20saya%20tertarik%20menggunakan%20berbagai%20layanan%20asisten%20prompt..."
         target="_blank"
         rel="noreferrer"
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all group"
@@ -1020,38 +1147,41 @@ export default function App() {
       {/* POPUP DETAIL MODAL DIALOGUE */}
       <AnimatePresence>
         {selectedStyle && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6 overflow-y-auto bg-black/70 backdrop-blur-md"
           >
             {/* Clicking background backdrop closes modal */}
-            <div 
-              className="absolute inset-0" 
+            <div
+              className="absolute inset-0"
               onClick={() => setSelectedStyle(null)}
             />
 
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.9, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 15 }}
               transition={{ type: "spring", bounce: 0.15 }}
               className="relative w-full max-w-3xl bg-black/60 border border-white/15 rounded-2xl shadow-2xl overflow-hidden z-10 backdrop-blur-xl"
             >
-              
               {/* Modal Banner Area */}
               <div className="aspect-[21/9] w-full relative bg-black/40">
                 <img
                   className="w-full h-full object-cover brightness-[0.7]"
-                  src={imageMode === "aesthetic" ? selectedStyle.imageUrl : selectedStyle.placeholderUrl}
+                  src={
+                    imageMode === "aesthetic"
+                      ? selectedStyle.imageUrl
+                      : selectedStyle.placeholderUrl
+                  }
                   alt={selectedStyle.name}
                   referrerPolicy="no-referrer"
                 />
-                
+
                 {/* Visual Glow overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-                
+
                 {/* Modal close icon */}
                 <button
                   onClick={() => setSelectedStyle(null)}
@@ -1073,9 +1203,10 @@ export default function App() {
 
               {/* Modal Scrollable Contents area */}
               <div className="p-6 md:p-8 space-y-6 max-h-[60vh] overflow-y-auto">
-                
                 <div className="space-y-2">
-                  <h5 className="text-xs font-mono text-slate-500 uppercase">DESKRIPSI SENI ANIMASI</h5>
+                  <h5 className="text-xs font-mono text-slate-500 uppercase">
+                    DESKRIPSI SENI ANIMASI
+                  </h5>
                   <p className="text-sm text-slate-300 font-light leading-relaxed">
                     {selectedStyle.desc}
                   </p>
@@ -1083,19 +1214,26 @@ export default function App() {
 
                 {/* Combined Compiled Prompt panels inside Modal with double action copy */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  
                   {/* Left block prompt image */}
                   <div className="p-4 bg-black/20 rounded-xl border border-white/10 flex flex-col justify-between backdrop-blur-sm">
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-[10px] font-mono text-slate-400 uppercase flex items-center gap-1">
-                          <ImageIcon className="w-3.5 h-3.5 text-brand-cyan" /> Text-to-Image (Prompt)
+                          <ImageIcon className="w-3.5 h-3.5 text-brand-cyan" />{" "}
+                          Text-to-Image (Prompt)
                         </span>
                         <button
-                          onClick={() => triggerCopyToClipboard(selectedStyle.prompt, `${selectedStyle.id}-modal-img`)}
+                          onClick={() =>
+                            triggerCopyToClipboard(
+                              selectedStyle.prompt,
+                              `${selectedStyle.id}-modal-img`,
+                            )
+                          }
                           className="text-[10px] font-mono text-brand-cyan hover:underline hover:scale-105 transition"
                         >
-                          {copiedId === `${selectedStyle.id}-modal-img` ? "Copied!" : "Copy"}
+                          {copiedId === `${selectedStyle.id}-modal-img`
+                            ? "Copied!"
+                            : "Copy"}
                         </button>
                       </div>
                       <p className="text-xs text-slate-300 font-mono leading-relaxed select-all">
@@ -1109,13 +1247,21 @@ export default function App() {
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-[10px] font-mono text-slate-400 uppercase flex items-center gap-1">
-                          <Video className="w-3.5 h-3.5 text-brand-violet" /> Motion Physics (Video)
+                          <Video className="w-3.5 h-3.5 text-brand-violet" />{" "}
+                          Motion Physics (Video)
                         </span>
                         <button
-                          onClick={() => triggerCopyToClipboard(selectedStyle.videoPrompt, `${selectedStyle.id}-modal-v`)}
+                          onClick={() =>
+                            triggerCopyToClipboard(
+                              selectedStyle.videoPrompt,
+                              `${selectedStyle.id}-modal-v`,
+                            )
+                          }
                           className="text-[10px] font-mono text-brand-violet hover:underline hover:scale-105 transition"
                         >
-                          {copiedId === `${selectedStyle.id}-modal-v` ? "Copied!" : "Copy"}
+                          {copiedId === `${selectedStyle.id}-modal-v`
+                            ? "Copied!"
+                            : "Copy"}
                         </button>
                       </div>
                       <p className="text-xs text-slate-300 font-mono leading-relaxed select-all">
@@ -1123,22 +1269,28 @@ export default function App() {
                       </p>
                     </div>
                   </div>
-
                 </div>
 
                 {/* Additional metadata tags */}
                 <div className="flex flex-wrap gap-4 pt-4 border-t border-white/10 justify-between items-center text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="text-slate-450 font-mono">ASPECT RATIO DEFAULTS:</span>
-                    <span className="bg-white/5 px-2.5 py-1 rounded text-slate-350 border border-white/10 font-mono">--ar 16:9</span>
+                    <span className="text-slate-450 font-mono">
+                      ASPECT RATIO DEFAULTS:
+                    </span>
+                    <span className="bg-white/5 px-2.5 py-1 rounded text-slate-350 border border-white/10 font-mono">
+                      --ar 16:9
+                    </span>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-slate-450 font-mono">RECOMMENDED SPEED:</span>
-                    <span className="bg-white/5 px-2.5 py-1 rounded text-slate-350 border border-white/10 font-mono">Motion Index 6-8</span>
+                    <span className="text-slate-450 font-mono">
+                      RECOMMENDED SPEED:
+                    </span>
+                    <span className="bg-white/5 px-2.5 py-1 rounded text-slate-350 border border-white/10 font-mono">
+                      Motion Index 6-8
+                    </span>
                   </div>
                 </div>
-
               </div>
 
               {/* Modal Bottom Call action button */}
@@ -1158,12 +1310,10 @@ export default function App() {
                   Jalankan Tool Generator
                 </a>
               </div>
-
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-
     </div>
   );
 }
